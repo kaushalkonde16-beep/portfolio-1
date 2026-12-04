@@ -1,176 +1,27 @@
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Jarhad | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<header>
-    <nav>
-        <h2 class="logo">Rahul<span>.</span></h2>
-        <ul id="navLinks">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#tech-stack">Tech Stack</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="menu" id="menuBtn">☰</button>
-    </nav>
-</header>
-
-<section id="home" class="hero">
-    <div class="hero-content">
-        <p class="tag">WELCOME TO MY PORTFOLIO</p>
-        <h1>Hi, I'm <span>Rahul Jarhad</span></h1>
-        <h2>MCA Student & Aspiring Developer</h2>
-        <p>
-            I am passionate about programming, web development
-            and creating useful software applications.
-        </p>
-
-        <a href="#projects" class="btn">View My Projects</a>
-        <a href="https://github.com/rahuljarhad53-cell"
-           target="_blank" rel="noopener noreferrer" class="btn outline">GitHub Profile</a>
-    </div>
-</section>
-
-<section id="about" class="section">
-    <h2>About Me</h2>
-    <div class="about">
-        <div class="about-box">
-            <h3>Hello! I'm Rahul Parmeshwar Jarhad</h3>
-            <p>
-                I am an MCA student at IMED, Pune.
-                I completed my Bachelor of Computer Applications (BCA).
-                I am interested in Java, Python, HTML, CSS,
-                JavaScript and database management.
-            </p>
-            <p>
-                My goal is to become a skilled software developer
-                and build real-world applications.
-            </p>
-            <a href="https://github.com/rahuljarhad53-cell"
-               target="_blank" rel="noopener noreferrer" class="btn">Visit GitHub</a>
-        </div>
-    </div>
-</section>
-
-<section id="skills" class="section">
-    <h2>My Skills</h2>
-    <div class="skills">
-        <div class="skill">☕ Java</div>
-        <div class="skill">🐍 Python</div>
-        <div class="skill">🌐 HTML</div>
-        <div class="skill">🎨 CSS</div>
-        <div class="skill">⚡ JavaScript</div>
-        <div class="skill">🗄️ SQL</div>
-        <div class="skill">🐙 Git & GitHub</div>
-        <div class="skill">💻 VS Code</div>
-    </div>
-</section>
-
-<!-- TECHNOLOGY STACK SECTION -->
-<section id="tech-stack" class="section">
-    <h2>My Technology Stack</h2>
-    <p class="section-subtitle">
-        Technologies and tools I use for learning and development.
-    </p>
-
-    <div class="skills">
-        <div class="skill">🌐 HTML5</div>
-        <div class="skill">🎨 CSS3</div>
-        <div class="skill">⚡ JavaScript</div>
-        <div class="skill">🐍 Python</div>
-        <div class="skill">☕ Java</div>
-        <div class="skill">🗄️ MySQL</div>
-        <div class="skill">🐙 Git</div>
-        <div class="skill">📁 GitHub</div>
-        <div class="skill">💻 VS Code</div>
-        <div class="skill">🚀 Spring Boot</div>
-    </div>
-</section>
-
 <section id="projects" class="section">
     <h2>My Projects</h2>
 
-    <div class="projects">
+    <p>Explore all my projects directly from GitHub.</p>
 
-        <div class="project">
-            <h3>Expense Tracker</h3>
-            <p>
-                An application to manage daily expenses,
-                categories and track spending.
-            </p>
-            <span>Python | HTML | CSS | JavaScript</span>
-            <a href="https://github.com/rahuljarhad53-cell"
-               target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
-        </div>
-
-        <div class="project">
-            <h3>Hospital Management System</h3>
-            <p>
-                A project concept for managing patient records
-                and hospital information.
-            </p>
-            <span>Java | Spring Boot | MySQL</span>
-            <a href="https://github.com/rahuljarhad53-cell"
-               target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
-        </div>
-
-        <div class="project">
-            <h3>Handify AI</h3>
-            <p>
-                A web project concept to display assignment
-                content in handwriting style.
-            </p>
-            <span>HTML | CSS | JavaScript</span>
-            <a href="https://github.com/rahuljarhad53-cell"
-               target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
-        </div>
-
+    <div class="project-search">
+        <input
+            type="text"
+            id="projectSearch"
+            placeholder="Search my projects..."
+        >
     </div>
-</section>
 
-<section id="education" class="section">
-    <h2>Education</h2>
-    <div class="education">
-        <div class="edu-card">
-            <h3>Master of Computer Applications (MCA)</h3>
-            <p>IMED, Pune</p>
-            <span>Currently Studying</span>
-        </div>
-
-        <div class="edu-card">
-            <h3>Bachelor of Computer Applications (BCA)</h3>
-            <p>JES College, Jalna</p>
-            <span>Completed</span>
-        </div>
+    <div class="projects" id="projectsContainer">
+        <p>Loading my GitHub projects...</p>
     </div>
+
+    <p id="projectMessage"></p>
+
+    <a
+        href="https://github.com/rahuljarhad53-cell?tab=repositories"
+        target="_blank"
+        class="btn"
+    >
+        View All GitHub Repositories ↗
+    </a>
 </section>
-
-<section id="contact" class="section contact">
-    <h2>Contact Me</h2>
-    <p>Interested in working together or connecting?</p>
-
-    <a href="https://github.com/rahuljarhad53-cell"
-       target="_blank" rel="noopener noreferrer" class="btn">GitHub Profile ↗</a>
-
-    <p class="github">
-        GitHub: rahuljarhad53-cell
-    </p>
-</section>
-
-<footer>
-    <p>© <span id="year"></span> Rahul Jarhad | All Rights Reserved</p>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
