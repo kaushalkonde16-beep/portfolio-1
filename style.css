@@ -1,291 +1,156 @@
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
+menuBtn.addEventListener("click", function () {
+    navLinks.classList.toggle("show");
+
+    menuBtn.textContent =
+        navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+// Close mobile menu
+document.querySelectorAll("#navLinks a").forEach(function (link) {
+    link.addEventListener("click", function () {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// Current year
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+// GitHub username
+const username = "rahuljarhad53-cell";
+
+const projectsContainer =
+    document.getElementById("projectsContainer");
+
+const projectSearch =
+    document.getElementById("projectSearch");
+
+const projectMessage =
+    document.getElementById("projectMessage");
+
+let allProjects = [];
+
+// Safe HTML text
+function safeText(value) {
+    const element = document.createElement("span");
+    element.textContent = value || "";
+    return element.innerHTML;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #0b1120;
-    color: white;
-}
+// Display projects
+function displayProjects(projects) {
 
-header {
-    background: #111a2e;
-    padding: 20px 8%;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+    projectsContainer.innerHTML = "";
 
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 28px;
-}
-
-.logo span {
-    color: #00d4ff;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 25px;
-}
-
-nav ul a {
-    color: white;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-nav ul a:hover {
-    color: #00d4ff;
-}
-
-.menu {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 25px;
-}
-
-.hero {
-    min-height: 85vh;
-    display: flex;
-    align-items: center;
-    padding: 60px 10%;
-    background: linear-gradient(120deg, #0b1120, #142c4b);
-}
-
-.hero-content {
-    max-width: 700px;
-}
-
-.tag {
-    color: #00d4ff;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.hero h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.hero h1 span {
-    color: #00d4ff;
-}
-
-.hero h2 {
-    color: #c5d5e8;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    color: #b5c1d2;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    background: #00bde8;
-    color: #06101e;
-    padding: 13px 22px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 5px;
-    transition: 0.3s;
-}
-
-.btn:hover {
-    background: white;
-    transform: translateY(-3px);
-}
-
-.outline {
-    background: transparent;
-    color: white;
-    border: 1px solid #00d4ff;
-}
-
-.section {
-    padding: 80px 10%;
-    text-align: center;
-}
-
-.section h2 {
-    color: #00d4ff;
-    font-size: 35px;
-    margin-bottom: 40px;
-}
-
-.about {
-    max-width: 800px;
-    margin: auto;
-}
-
-.about-box {
-    background: #142238;
-    padding: 35px;
-    border-radius: 12px;
-    line-height: 1.9;
-}
-
-.about-box h3 {
-    margin-bottom: 20px;
-}
-
-.skills {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.skill {
-    background: #142238;
-    padding: 25px;
-    border-radius: 10px;
-    font-size: 18px;
-    transition: 0.3s;
-}
-
-.skill:hover {
-    background: #00bde8;
-    color: #07111e;
-    transform: translateY(-6px);
-}
-
-.projects {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
-
-.project {
-    background: #142238;
-    padding: 28px;
-    border-radius: 12px;
-    text-align: left;
-    transition: 0.3s;
-}
-
-.project:hover {
-    transform: translateY(-8px);
-}
-
-.project h3 {
-    color: #00d4ff;
-    margin-bottom: 15px;
-}
-
-.project p {
-    color: #bdc9d9;
-    line-height: 1.7;
-    margin-bottom: 15px;
-}
-
-.project span {
-    display: block;
-    color: #8fa9c5;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-.project a {
-    color: #00d4ff;
-    text-decoration: none;
-}
-
-.education {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 25px;
-}
-
-.edu-card {
-    background: #142238;
-    padding: 30px;
-    border-radius: 10px;
-}
-
-.edu-card h3 {
-    color: #00d4ff;
-    margin-bottom: 15px;
-}
-
-.edu-card p {
-    margin-bottom: 10px;
-}
-
-.edu-card span {
-    color: #a7b8cb;
-}
-
-.contact p {
-    margin-bottom: 20px;
-}
-
-.github {
-    margin-top: 20px;
-    color: #00d4ff;
-}
-
-footer {
-    background: #111a2e;
-    text-align: center;
-    padding: 22px;
-    color: #a7b8cb;
-}
-
-@media(max-width: 768px) {
-    nav ul {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        background: #111a2e;
-        flex-direction: column;
-        padding: 25px;
-        text-align: center;
+    if (projects.length === 0) {
+        projectsContainer.innerHTML =
+            "<p>No projects found.</p>";
+        return;
     }
 
-    nav ul.show {
-        display: flex;
-    }
+    projects.forEach(function (project) {
 
-    .menu {
-        display: block;
-    }
+        const card = document.createElement("div");
+        card.className = "project";
 
-    .hero h1 {
-        font-size: 35px;
-    }
+        const title = safeText(project.name);
 
-    .skills {
-        grid-template-columns: repeat(2, 1fr);
-    }
+        const description = safeText(
+            project.description || "GitHub project by Rahul Jarhad."
+        );
 
-    .projects {
-        grid-template-columns: 1fr;
-    }
+        const language = safeText(
+            project.language || "Not specified"
+        );
 
-    .education {
-        grid-template-columns: 1fr;
-    }
+        card.innerHTML = `
+            <h3>${title}</h3>
 
-    .section {
-        padding: 60px 6%;
+            <p>${description}</p>
+
+            <span>
+                Language: ${language}
+            </span>
+
+            <p>
+                ⭐ ${project.stargazers_count}
+                &nbsp; | &nbsp;
+                Forks: ${project.forks_count}
+            </p>
+
+            <a
+                href="${project.html_url}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View Project ↗
+            </a>
+        `;
+
+        projectsContainer.appendChild(card);
+    });
+
+    projectMessage.textContent =
+        "Showing " + projects.length + " public projects.";
+}
+
+// Fetch all public repositories
+async function getGitHubProjects() {
+
+    try {
+
+        const response = await fetch(
+            `https://api.github.com/users/${username}/repos?per_page=100&type=owner&sort=updated`
+        );
+
+        if (!response.ok) {
+            throw new Error("GitHub API error: " + response.status);
+        }
+
+        allProjects = await response.json();
+
+        // Sort latest updated projects first
+        allProjects.sort(function (a, b) {
+            return new Date(b.updated_at) -
+                   new Date(a.updated_at);
+        });
+
+        displayProjects(allProjects);
+
+    } catch (error) {
+
+        projectsContainer.innerHTML =
+            "<p>Unable to load projects. Please try again later.</p>";
+
+        projectMessage.textContent = error.message;
+
     }
 }
+
+// Search projects
+projectSearch.addEventListener("input", function () {
+
+    const searchValue =
+        projectSearch.value.toLowerCase();
+
+    const filteredProjects = allProjects.filter(function (project) {
+
+        return (
+            project.name.toLowerCase().includes(searchValue) ||
+            (project.description || "").toLowerCase().includes(searchValue) ||
+            (project.language || "").toLowerCase().includes(searchValue)
+        );
+
+    });
+
+    displayProjects(filteredProjects);
+
+});
+
+// Start loading
+getGitHubProjects();
